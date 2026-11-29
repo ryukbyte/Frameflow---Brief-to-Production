@@ -1,0 +1,532 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+@import "tailwindcss";
+
+/* ==========================================
+   FRAMEFLOW — GLOBAL RESET
+========================================== */
+
+html,
+body,
+#root {
+    min-height: 100%;
+    margin: 0;
+}
+
+html {
+    background: #030303;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background: #030303;
+    overflow-x: hidden;
+    font-family: "Sniglet", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    color: #ffffff;
+}
+
+/* ==========================================
+   GLOBAL CHROME SCULPTURE
+========================================== */
+
+/* ==========================================
+   LOGIN — ORIGINAL CHROME BACKGROUND
+========================================== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 34vw;
+    max-width: 520px;
+
+    background-image: url("./assets/string/lq chroma.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    left: 0;
+}
+
+body::after {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* ==========================================
+   DASHBOARDS — SET BACKGROUND
+========================================== */
+
+.admin-page,
+.client-page,
+.team-page {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+/* Two diagonal metallic elements */
+
+.admin-page::before,
+.admin-page::after,
+.client-page::before,
+.client-page::after,
+.team-page::before,
+.team-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image: url("./assets/string/set.png");
+    background-repeat: no-repeat;
+    background-size: auto 95%;
+}
+
+/* Element running from bottom-right to upper-middle */
+
+.admin-page::before,
+.client-page::before,
+.team-page::before {
+    background-position: right bottom;
+}
+
+/* Element running from bottom-centre towards left */
+
+.admin-page::after,
+.client-page::after,
+.team-page::after {
+    background-position: left bottom;
+    transform: scaleX(-1);
+}
+
+/* ==========================================
+   ADMIN + CLIENT + TEAM BACKGROUND
+========================================== */
+
+.admin-page,
+.client-page,
+.team-page {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+.admin-page::before,
+.admin-page::after,
+.client-page::before,
+.client-page::after,
+.team-page::before,
+.team-page::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+
+    width: 34vw;
+    max-width: 520px;
+
+    background-image: url("./assets/string/set.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.admin-page::before,
+.client-page::before,
+.team-page::before {
+    left: 0;
+}
+
+.admin-page::after,
+.client-page::after,
+.team-page::after {
+    right: 0;
+    transform: scaleX(-1);
+}
+
+/* ==========================================
+   GLOBAL PAGE BACKGROUNDS
+========================================== */
+
+.login-page,
+.admin-page,
+.team-page,
+.client-page {
+    background: transparent !important;
+}
+
+/* ==========================================
+   CARDLESS LOGIN
+========================================== */
+
+.login-page {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 24px;
+
+    background: transparent !important;
+}
+
+/* Invisible positioning wrapper */
+
+.login-panel {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+
+    padding: 30px 0;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    animation: loginReveal 1s ease both;
+}
+
+/* ==========================================
+   LOGIN HEADING
+========================================== */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.login-eyebrow {
+    margin: 0 0 15px;
+
+    color: #aeb5bd;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.login-title {
+    margin: 0;
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+
+    font-style: normal;
+
+    color: #f3f3f3;
+    font-size: clamp(38px, 6vw, 50px);
+    letter-spacing: 10px;
+
+    text-shadow:
+        0 2px 12px rgba(255, 255, 255, 0.12),
+        0 0 30px rgba(255, 255, 255, 0.06);
+}
+
+.login-subtitle {
+    margin-top: 14px;
+
+    color: #a5a5a5;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+}
+
+/* ==========================================
+   LOGIN FORM
+========================================== */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.login-label {
+    color: #d4d4d4;
+    font-size: 12px;
+    letter-spacing: 0.7px;
+}
+
+.login-input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px 16px;
+
+    color: #ffffff;
+    font-size: 13px;
+
+    background: rgba(15, 15, 15, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+
+    outline: none;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.login-input::placeholder {
+    color: #777777;
+}
+
+.login-input:focus {
+    background: rgba(25, 25, 25, 0.8);
+    border-color: rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.07);
+}
+
+/* ==========================================
+   METALLIC SILVER BUTTON
+========================================== */
+
+.login-button {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    padding: 15px 20px;
+
+    color: #101010;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    background: linear-gradient(145deg,
+            #ffffff 0%,
+            #e5e5e5 25%,
+            #bdbdbd 55%,
+            #858585 80%,
+            #eeeeee 100%);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Corner light reflections on hover */
+
+.login-button:hover:not(:disabled) {
+    color: #ffffff;
+
+    background:
+        radial-gradient(circle at 0% 0%,
+            rgba(255, 255, 255, 0.75),
+            transparent 40%),
+        radial-gradient(circle at 100% 100%,
+            rgba(255, 255, 255, 0.65),
+            transparent 40%),
+        rgba(35, 35, 35, 0.4);
+
+    border-color: rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.13),
+        0 8px 25px rgba(0, 0, 0, 0.5);
+
+    transform: translateY(-2px);
+}
+
+.login-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.login-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   ERROR + FOOTER
+========================================== */
+
+.login-error {
+    margin: 0;
+    color: #ff9292;
+    font-size: 12px;
+}
+
+.login-footer {
+    margin-top: 38px;
+
+    color: #777777;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-align: center;
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes loginReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    body::before,
+    body::after {
+        width: 45vw;
+        opacity: 0.45;
+    }
+
+    .login-panel {
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    body::before,
+    body::after {
+        width: 48vw;
+        opacity: 0.3;
+    }
+
+    .login-page {
+        padding: 30px 25px;
+    }
+
+    .login-title {
+        font-size: 36px;
+        letter-spacing: 7px;
+    }
+
+    .login-heading {
+        margin-bottom: 34px;
+    }
+}
+
+/* ==========================================
+   ADMIN DASHBOARD — SET METALLIC BACKGROUND
+========================================== */
+
+.admin-page {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+}
+
+.admin-page::before,
+.admin-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image: url("./assets/string/set.png");
+    background-repeat: no-repeat;
+    background-size: auto 95%;
+}
+
+/* Bottom-right to upper-middle */
+.admin-page::before {
+    background-position: right bottom;
+}
+
+/* Bottom-centre towards left */
+.admin-page::after {
+    background-position: left bottom;
+    transform: scaleX(-1);
+}
+/* PASSWORD RESET */
+.login-forgot-link {
+    align-self: flex-end;
+    padding: 0;
+    color: #d0d0d0;
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.login-forgot-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.login-reset-hint {
+    margin: -12px 0 0;
+    color: #858585;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.login-success {
+    margin: 0;
+    color: #d5d5d5;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}

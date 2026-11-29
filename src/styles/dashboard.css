@@ -1,0 +1,538 @@
+/* ==========================================================
+   FRAMEFLOW — DASHBOARD VISUAL SYSTEM (achromatic)
+   Used by Admin now; Team and Client will reuse it.
+   Nothing in here targets the Login page.
+========================================================== */
+
+/* ---------- 1. Keep the Login artwork off the dashboards ----------
+   index.css paints the Login chrome on <body>, so it would show behind
+   every page. This rule is more specific, so it wins without editing
+   the Login CSS. It only matches while a dashboard is on screen.   */
+body:has(.ff-dash)::before,
+body:has(.ff-dash)::after {
+    display: none;
+}
+
+/* ---------- 2. Dashboard background (set.png + set2.png) ---------- */
+.ff-dash {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    --art-h: 115vh;
+    --art-opacity: 0.8;
+}
+
+.ff-dash::before,
+.ff-dash::after {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    height: var(--art-h);
+    aspect-ratio: 736 / 1308;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    opacity: var(--art-opacity);
+    pointer-events: none;
+}
+
+/* String 1: enters from the right edge, flows towards the upper centre */
+.ff-dash::before {
+    top: 0;
+    right: 0;
+    background-image: url("../assets/string/set.png");
+}
+
+/* String 2: rises from the bottom, flows towards the left centre.
+   The mask softens the image's hard cut edge so it never shows. */
+.ff-dash::after {
+    bottom: 0;
+    left: 0;
+    background-image: url("../assets/string/set2.png");
+    -webkit-mask-image: linear-gradient(to right, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 78%, transparent 100%);
+}
+
+@media (max-width: 768px) {
+    .ff-dash {
+        --art-h: 80vh;
+        --art-opacity: 0.4;
+    }
+}
+
+/* ---------- 3. Typography (same stacks Login renders with) ---------- */
+.ff-display {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+.ff-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- 4. Translucent glass surfaces ---------- */
+.ff-glass {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.09), transparent 32%),
+        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.05), transparent 32%),
+        rgba(10, 10, 10, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 14px 40px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* For panels nested inside a glass panel */
+.ff-glass-soft {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.ff-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.45);
+    color: #f2f2f2;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.ff-note {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-left-width: 3px;
+    border-left-color: #fff;
+    background: rgba(10, 10, 10, 0.6);
+    color: #f2f2f2;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- 5. Inputs ---------- */
+.ff-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    color: #fff;
+    font-size: 13px;
+    background: rgba(12, 12, 12, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ff-input::placeholder {
+    color: #777;
+}
+
+.ff-input:focus {
+    background: rgba(25, 25, 25, 0.8);
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.07);
+}
+
+.ff-input option {
+    background: #111;
+    color: #fff;
+}
+
+/* ---------- 6. Metal buttons (modelled on the Login Sign In button) ----------
+   Normal: solid reflective silver. Hover: translucent dark glass with
+   white corner highlights.                                          */
+.ff-metal-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 12px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 9px;
+    color: #101010;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: linear-gradient(145deg, #ffffff 0%, #e5e5e5 25%, #bdbdbd 55%, #858585 80%, #eeeeee 100%);
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    transition:
+        background 0.4s ease,
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Darker graphite variant for secondary actions */
+.ff-metal-btn--dark {
+    color: #f2f2f2;
+    border-color: rgba(255, 255, 255, 0.35);
+    background: linear-gradient(145deg, #7a7a7a 0%, #4a4a4a 28%, #1f1f1f 58%, #3d3d3d 82%, #8a8a8a 100%);
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.ff-metal-btn:hover:not(:disabled),
+.ff-metal-btn--dark:hover:not(:disabled) {
+    color: #fff;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.75), transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.65), transparent 40%),
+        rgba(35, 35, 35, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.13),
+        0 8px 25px rgba(0, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+.ff-metal-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.ff-metal-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ff-metal-btn:focus-visible,
+.ff-input:focus-visible,
+.ff-stack-card:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 3px;
+}
+
+/* ---------- 7. Perspective 3D project carousel ---------- */
+.ff-carousel {
+    width: 100%;
+    min-width: 0;
+}
+
+.ff-carousel__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.ff-carousel__arrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 50%;
+    color: #f2f2f2;
+    background: linear-gradient(145deg, #414141, #111);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.25), 0 8px 22px rgba(0,0,0,.45);
+    transition: transform .25s ease, border-color .25s ease, filter .25s ease;
+}
+.ff-carousel__arrow:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,.8);
+    filter: brightness(1.2);
+}
+.ff-carousel__arrow:disabled {
+    opacity: .25;
+    cursor: not-allowed;
+}
+
+.ff-stack {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    isolation: isolate;
+    perspective: 1200px;
+    perspective-origin: 50% 48%;
+    transform-style: preserve-3d;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 28px;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(180,180,180,.10), transparent 58%),
+        linear-gradient(180deg, rgba(45,45,45,.22), rgba(0,0,0,.28));
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+
+.ff-stack-card {
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(82%, 540px);
+    min-height: 330px;
+    padding: 28px 30px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.34);
+    border-radius: 24px;
+    color: #fff;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+    background: var(--metal);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.38),
+        inset 0 -1px 1px rgba(0,0,0,.7),
+        0 28px 65px rgba(0,0,0,.68);
+    transition:
+        transform 1.2s cubic-bezier(.22,1,.36,1),
+        opacity 1s ease,
+        filter 1.2s ease,
+        box-shadow 1.2s ease;
+    will-change: transform;
+}
+.ff-stack-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.20), transparent 18%, transparent 68%, rgba(255,255,255,.10));
+}
+.ff-stack-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 7px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,.30), rgba(0,0,0,.55));
+    opacity: .75;
+}
+.ff-stack-card > * {
+    position: relative;
+    z-index: 1;
+}
+.ff-stack-card:focus-visible {
+    outline: 2px solid rgba(255,255,255,.9);
+    outline-offset: 4px;
+}
+.ff-stack-card[aria-hidden="true"] {
+    visibility: hidden;
+    transition: none;
+}
+
+.ff-stack-card[data-metal="0"] { --metal: linear-gradient(120deg,#e8e8e8 0%,#9a9a9a 9%,#3b3b3b 22%,#161616 45%,#2b2b2b 70%,#8a8a8a 86%,#d0d0d0 100%); }
+.ff-stack-card[data-metal="1"] { --metal: linear-gradient(150deg,#bdbdbd 0%,#5c5c5c 10%,#262626 28%,#0f0f0f 52%,#303030 78%,#6e6e6e 94%,#b0b0b0 100%); }
+.ff-stack-card[data-metal="2"] { --metal: linear-gradient(100deg,#d8d8d8 0%,#7c7c7c 6%,#2e2e2e 18%,#1b1b1b 40%,#4a4a4a 55%,#1e1e1e 72%,#0c0c0c 100%); }
+.ff-stack-card[data-metal="3"] { --metal: linear-gradient(135deg,#9d9d9d 0%,#e2e2e2 6%,#6a6a6a 14%,#2a2a2a 34%,#121212 58%,#3a3a3a 82%,#8e8e8e 100%); }
+.ff-stack-card[data-metal="4"] { --metal: linear-gradient(115deg,#0b0b0b 0%,#232323 30%,#3d3d3d 52%,#c4c4c4 63%,#505050 70%,#171717 84%,#2a2a2a 100%); }
+.ff-stack-card[data-metal="5"] { --metal: linear-gradient(160deg,#cfcfcf 0%,#808080 8%,#383838 24%,#1d1d1d 46%,#2f2f2f 66%,#5a5a5a 90%,#999999 100%); }
+
+.ff-carousel__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: rgba(255,255,255,.28);
+    transition: width .35s ease, background .35s ease, box-shadow .35s ease;
+}
+.ff-carousel__dot.is-active {
+    width: 36px;
+    background: linear-gradient(90deg,#777,#fff,#888);
+    box-shadow: 0 0 12px rgba(255,255,255,.24);
+}
+
+@media (max-width: 700px) {
+    .ff-stack {
+        height: 450px;
+        perspective: 950px;
+    }
+    .ff-stack-card {
+        width: min(86%, 440px);
+        min-height: 320px;
+        padding: 22px 20px;
+    }
+}
+@media (max-width: 480px) {
+    .ff-stack { height: 430px; }
+    .ff-stack-card {
+        width: 88%;
+        min-height: 310px;
+        padding: 19px 17px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ff-stack-card, .ff-carousel__dot, .ff-carousel__arrow {
+        transition: none !important;
+    }
+}
+
+/* ---------- 8. Full-screen project view ---------- */
+.ff-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    background: rgba(4, 4, 4, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #fff;
+    animation: ffOverlayIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ff-overlay__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.ff-overlay__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 20px 48px;
+}
+
+@keyframes ffOverlayIn {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ff-overlay,
+    .ff-stack-card,
+    .ff-metal-btn,
+    .ff-shell,
+    .ff-sidebar,
+    .ff-sidebar-backdrop {
+        animation: none;
+        transition: none;
+    }
+
+    .ff-stack {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ==========================================================
+   9. SHARED SHELL + SIDEBAR (Admin, Team, Client)
+   The sidebar publishes its state on <html data-ff-sidebar="...">.
+   That attribute sets ONE variable, --ff-sidebar-w, and both the
+   sidebar and the page content read it, so they can never disagree.
+   There are no per-page hardcoded offsets.
+========================================================== */
+:root {
+    --ff-sidebar-expanded: 250px;
+    --ff-sidebar-collapsed: 88px;
+    --ff-sidebar-w: 0px;
+}
+
+:root[data-ff-sidebar="expanded"] {
+    --ff-sidebar-w: var(--ff-sidebar-expanded);
+}
+
+:root[data-ff-sidebar="collapsed"] {
+    --ff-sidebar-w: var(--ff-sidebar-collapsed);
+}
+
+/* Page content wrapper: sits to the right of the sidebar */
+.ff-shell {
+    padding-left: var(--ff-sidebar-w);
+    transition: padding-left 0.3s ease;
+}
+
+.ff-sidebar {
+    width: var(--ff-sidebar-w);
+    transition: width 0.3s ease, transform 0.3s ease;
+}
+
+.ff-sidebar-toggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 40;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #f2f2f2;
+    font-size: 20px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #7a7a7a 0%, #4a4a4a 28%, #1f1f1f 58%, #3d3d3d 82%, #8a8a8a 100%);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.ff-sidebar-toggle:focus-visible,
+.ff-sidebar a:focus-visible,
+.ff-sidebar button:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 2px;
+}
+
+.ff-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    animation: ffOverlayIn 0.25s ease both;
+}
+
+/* Mobile: off-canvas drawer. Content takes the full width. */
+@media (max-width: 767px) {
+    :root[data-ff-sidebar] {
+        --ff-sidebar-w: 0px;
+    }
+
+    .ff-shell {
+        padding-top: 64px;
+    }
+
+    .ff-sidebar-toggle {
+        display: inline-flex;
+    }
+
+    .ff-sidebar {
+        width: min(280px, 86vw);
+        transform: translateX(-105%);
+    }
+
+    .ff-sidebar[data-open="true"] {
+        transform: translateX(0);
+    }
+}
